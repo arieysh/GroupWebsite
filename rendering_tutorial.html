@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Render Your Final Scene - Animatea</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to the separated CSS file -->
+    <link rel="stylesheet" href="rendering.css">
+</head>
+<body>
+
+    <div class="modal-overlay" id="infoModal">
+        <div class="modal-content">
+            <h3 class="modal-title" id="modalTitle">Did You Know?</h3>
+            <p class="modal-body" id="modalBody">This is a dynamic explanation.</p>
+            <button class="modal-close" onclick="closeModal()">Got it</button>
+        </div>
+    </div>
+
+    <div class="glossary-container">
+        <div class="glossary-title">Quick Glossary</div>
+        <ul class="glossary-list">
+            <li class="glossary-item">Rasterization</li>
+            <li class="glossary-item">Ray Tracing</li>
+        </ul>
+    </div>
+
+    <button id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+     <nav>
+        <div class="logo">Animatea</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown-menu-item">
+                <a href="#">Tutorial</a>
+				<div class="dropdown-content">
+                    <a href="introduction.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Introduction 3D Concepts</h5>
+                        </div>
+                    </a>
+                    <a href="modeling.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>3D Modeling</h5>
+                        </div>
+                    </a>
+                    <a href="texture-lighting.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Texturing & Lighting</h5>
+                        </div>
+                    </a>
+                    <a href="3D_animation_tutorial.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Animation</h5>
+                        </div>
+                    </a>
+                    <a href="rendering_tutorial.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Rendering</h5>
+                        </div>
+                    </a>
+                </div>
+            </li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="signin">Sign In</button>
+            <button class="get-started">Get Started</button>
+        </div>
+    </nav>
+
+    <header class="tutorial-hero">
+        <video autoplay muted loop playsinline class="bg-video">
+            <source src="video/bg_render.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <span class="subpage-tag">Beginner Course</span>
+            <h1>Render Your Final Scene</h1>
+            <p>A comprehensive guide to rendering concepts, lighting techniques, and export workflows.</p>
+        </div>
+    </header>
+
+    <main class="content-container">
+
+        <section class="tutorial-section">
+            <div class="section-header">
+                <h2>1. The Rendering Pipeline</h2>
+                <p>From 3D Geometry to 2D Image</p>
+            </div>
+
+            <img src="images/rendering_pipeline.png" alt="3D Software Interface showing wireframes" class="tutorial-img">
+
+            <div class="content-block">
+                <h3>What is Rendering?</h3>
+                <p>Rendering is the process of generating an image from a model or scene file using computer programs. This scene file contains geometry, viewpoint, texture, lighting, and shading information.</p>
+                
+                <div class="highlight-box">
+                    👉 Model + Materials + Lights + Camera = Final Image
+                </div>
+
+                <p style="margin-top: 1.5rem;">There are two primary approaches (click to highlight):</p>
+                <div class="concept-grid">
+                    <div class="concept-card" onclick="highlightCard(this)">
+                        <h4>Rasterization</h4>
+                        <p>Loops through polygons to determine visibility and color. This is the standard for real-time applications like video games <button class="info-btn" onclick="openModal('Rasterization', 'Fast but less realistic. It draws shapes on screen rather than simulating light.')">?</button>.</p>
+                    </div>
+                    <div class="concept-card" onclick="highlightCard(this)">
+                        <h4>Ray Tracing</h4>
+                        <p>Loops through pixels to determine which object is visible by simulating light rays. Produces high realism but is computationally expensive <button class="info-btn" onclick="openModal('Ray Tracing', 'The Holy Grail of rendering. It simulates actual physics of light.')">?</button>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h3>Advanced Techniques</h3>
+                <p>Modern rendering often combines several advanced techniques to achieve photorealism:</p>
+                <ul>
+                    <li><strong>Global Illumination (GI):</strong> Calculates both direct illumination (from lights) and indirect illumination (bounces).</li>
+                    <li><strong>Radiosity:</strong> A form of GI focusing on diffuse interreflection. Excellent for soft shadows and "color bleeding".</li>
+                    <li><strong>Image-Based Lighting (IBL):</strong> Uses High-Dynamic-Range (HDR) images of the real world to illuminate synthetic objects.</li>
+                    <li><strong>Photon Mapping:</strong> Simulates complex light paths, including caustics (focused light through glass).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tutorial-section">
+            <div class="section-header">
+                <h2>2. Lighting the Scene</h2>
+                <p>Setting the Mood and Revealing Depth</p>
+            </div>
+
+            <img src="images/lighting_scene.webp" alt="3D Object Lighting Example" class="tutorial-img">
+
+            <div class="content-block">
+                <h3>Types of Light Sources</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Light Type</th>
+                            <th>Description</th>
+                            <th>Best Use Case</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Point Light (Omni)</td>
+                            <td>Radiates light in all directions from a single point.</td>
+                            <td>Light bulbs, candles, general fill.</td>
+                        </tr>
+                        <tr>
+                            <td>Directional</td>
+                            <td>Parallel rays from a specific direction (infinite distance).</td>
+                            <td>Sunlight or moonlight.</td>
+                        </tr>
+                        <tr>
+                            <td>Spotlight</td>
+                            <td>Shines in a specific direction within a cone shape.</td>
+                            <td>Flashlights, stage lights, headlights.</td>
+                        </tr>
+                        <tr>
+                            <td>Area Light</td>
+                            <td>Emits light from a specific boundary shape/size.</td>
+                            <td>Soft studio lighting.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="content-block">
+                <h3>Interactive Light Lab</h3>
+                <p>Visualize how different light sources affect a 3D object:</p>
+                
+                <div class="simulator-box">
+                    <div class="sim-controls">
+                        <button class="sim-btn active" onclick="setLight('ambient', this)">Ambient</button>
+                        <button class="sim-btn" onclick="setLight('point', this)">Point</button>
+                        <button class="sim-btn" onclick="setLight('sun', this)">Sun (Directional)</button>
+                    </div>
+                    <div id="light-sphere" class="preview-sphere" style="background: #333;"></div>
+                    <p id="light-desc" style="margin-top: 1rem; color: #888; font-size: 0.9rem;">Uniform light. No shadows. Looks flat.</p>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h3>Key Components</h3>
+                <ul>
+                    <li><strong>Position:</strong> Determines where shadows fall. "Key lights" define the form, "Backlights" separate the subject.</li>
+                    <li><strong>Intensity:</strong> The brightness of the light.</li>
+                    <li><strong>Falloff (Decay):</strong> Light naturally gets dimmer the further it travels.</li>
+                    <li><strong>Shadows:</strong> Essential for grounding objects. Without shadows, objects appear to float.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tutorial-section">
+            <div class="section-header">
+                <h2>3. Shading & Surfaces</h2>
+                <p>Defining Materials and Textures</p>
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1623116812977-1b033e08f62f?q=80&w=1000&auto=format&fit=crop" alt="Complex Shader Node Structure" class="tutorial-img">
+
+            <div class="content-block">
+                <h3>Shading Models</h3>
+                <p>How the computer calculates the color of a surface pixel based on light:</p>
+                
+                <div class="concept-grid">
+                    <div class="concept-card" onclick="setShader('flat', document.getElementById('btn-flat'))">
+                        <h4>Faceted (Flat)</h4>
+                        <p>Computes one color per polygon. Looks "blocky" and retro.</p>
+                    </div>
+                    <div class="concept-card" onclick="setShader('gouraud', document.getElementById('btn-gouraud'))">
+                        <h4>Gouraud</h4>
+                        <p>Interpolates colors at vertices for a smooth gradient.</p>
+                    </div>
+                    <div class="concept-card" onclick="setShader('phong', document.getElementById('btn-phong'))">
+                        <h4>Phong</h4>
+                        <p>Calculates lighting at every pixel. Allows for shiny highlights.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h3>Shader Previewer</h3>
+                <p>See the difference in rendering smoothness on the sphere:</p>
+                <div class="simulator-box">
+                    <div class="sim-controls">
+                        <button id="btn-flat" class="sim-btn active" onclick="setShader('flat', this)">Flat</button>
+                        <button id="btn-gouraud" class="sim-btn" onclick="setShader('gouraud', this)">Gouraud</button>
+                        <button id="btn-phong" class="sim-btn" onclick="setShader('phong', this)">Phong</button>
+                    </div>
+                    <div id="shader-sphere" class="preview-sphere" style="background: #555;"></div>
+                    <p id="shader-desc" style="margin-top: 1rem; color: #888; font-size: 0.9rem;">One solid color. Blocky appearance.</p>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h3>Texture Mapping</h3>
+                <p>Projecting 2D images onto 3D objects to add detail without extra geometry.</p>
+                <ul>
+                    <li><strong>Bump Maps:</strong> Simulates relief (bumps) by tricking the light calculation.</li>
+                    <li><strong>Displacement Maps:</strong> Actually modifies the geometry of the mesh.</li>
+                    <li><strong>Transparency Maps:</strong> Uses Alpha channels to make parts invisible.</li>
+                    <li><strong>Environment Maps:</strong> Simulates reflections of surroundings.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tutorial-section">
+            <div class="section-header">
+                <h2>4. Rendering Settings Explained</h2>
+                <p>Balancing Quality vs. Performance</p>
+            </div>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>Samples <button class="info-btn" onclick="openModal('Samples', 'Like taking multiple photos and averaging them. More samples = less grain but slower speed.')">?</button></h4>
+                    <p>Determines how many light calculations are used.</p>
+                    <div class="details-content" id="details-samples">
+                        <p>Samples define the number of times a ray of light is calculated per pixel.</p>
+                        <ul>
+                            <li><strong>Low Samples (50-100):</strong> Faster render, but more "noise" (grain).</li>
+                            <li><strong>High Samples (500+):</strong> Cleaner image, longer render time.</li>
+                        </ul>
+                    </div>
+                    <div class="interactive-footer">
+                        <button class="expand-btn" onclick="toggleDetails('details-samples', this)">Show Details</button>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <h4>Resolution</h4>
+                    <p>Defines the pixel count size.</p>
+                    <div class="details-content" id="details-resolution">
+                        <p>Resolution defines the size and clarity of the output.</p>
+                        <ul>
+                            <li><strong>1920 × 1080:</strong> Full HD (Standard for YouTube).</li>
+                            <li><strong>3840 × 2160:</strong> 4K (High-end production).</li>
+                        </ul>
+                    </div>
+                    <div class="interactive-footer">
+                        <button class="expand-btn" onclick="toggleDetails('details-resolution', this)">Show Details</button>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <h4>Output Format</h4>
+                    <p>File type for saving.</p>
+                    <div class="details-content" id="details-format">
+                        <ul>
+                            <li><strong>PNG:</strong> High quality, supports transparency.</li>
+                            <li><strong>JPG:</strong> Smaller file size, no transparency.</li>
+                            <li><strong>MP4:</strong> Standard video format.</li>
+                        </ul>
+                    </div>
+                    <div class="interactive-footer">
+                        <button class="expand-btn" onclick="toggleDetails('details-format', this)">Show Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tutorial-section">
+            <div class="section-header">
+                <h2>5. Popular Rendering Engines</h2>
+                <p>Which tool is right for the job?</p>
+            </div>
+
+            <div class="concept-grid">
+                <div class="concept-card" style="border-left: 4px solid #f39c12;">
+                    <h4>Cycles</h4>
+                    <p>Physically-based ray tracer.</p>
+                    <div class="details-content" id="details-cycles">
+                        <p>Produces highly realistic lighting and shadows using ray tracing. It is slower but offers the best quality for still images.</p>
+                        <br>
+                        <strong>Best For:</strong> Realistic scenes, product renders, architectural viz.
+                    </div>
+                    <div class="interactive-footer">
+                        <button class="expand-btn" onclick="toggleDetails('details-cycles', this)">More Info</button>
+                    </div>
+                </div>
+
+                <div class="concept-card" style="border-left: 4px solid #3498db;">
+                    <h4>Eevee</h4>
+                    <p>Real-time rendering engine.</p>
+                    <div class="details-content" id="details-eevee">
+                        <p>Incredibly fast, working similarly to a game engine. While less physically accurate than Cycles, it provides instant feedback.</p>
+                        <br>
+                        <strong>Best For:</strong> Games, quick animations, viewport previews.
+                    </div>
+                    <div class="interactive-footer">
+                        <button class="expand-btn" onclick="toggleDetails('details-eevee', this)">More Info</button>
+                    </div>
+                </div>
+
+                <div class="concept-card" style="border-left: 4px solid #e74c3c;">
+                    <h4>Arnold</h4>
+                    <p>Professional industry standard.</p>
+                    <div class="details-content" id="details-arnold">
+                        <p>Used heavily in Hollywood film and TV. It handles massive scenes with complex geometry efficiently and realistically.</p>
+                        <br>
+                        <strong>Best For:</strong> High-end productions, VFX studios.
+                    </div>
+                    <div class="interactive-footer">
+                        <button class="expand-btn" onclick="toggleDetails('details-arnold', this)">More Info</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tutorial-section">
+            <div class="section-header">
+                <h2>6. Step-by-Step Export Guide</h2>
+                <p>Click the steps below to reveal instructions.</p>
+            </div>
+
+            <div class="step-container">
+                <div class="step-item" onclick="toggleDetails('step-1-content', this.querySelector('.expand-btn'))">
+                    <div class="step-header">
+                        <div class="step-header-left">
+                            <span class="step-number">1</span>
+                            <span class="step-title">Set the Camera</span>
+                        </div>
+                        <button class="expand-btn">Expand</button>
+                    </div>
+                    <div class="details-content" id="step-1-content">
+                        <p>Position the camera to frame your scene properly. Adjust the focal length, angle, and distance to ensure your subject is in focus.</p>
+                    </div>
+                </div>
+
+                <div class="step-item" onclick="toggleDetails('step-2-content', this.querySelector('.expand-btn'))">
+                    <div class="step-header">
+                        <div class="step-header-left">
+                            <span class="step-number">2</span>
+                            <span class="step-title">Adjust Settings</span>
+                        </div>
+                        <button class="expand-btn">Expand</button>
+                    </div>
+                    <div class="details-content" id="step-2-content">
+                        <p>Choose your engine (Cycles/Eevee). Set your <strong>Samples</strong> (higher for final output) and <strong>Resolution</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="step-item" onclick="toggleDetails('step-3-content', this.querySelector('.expand-btn'))">
+                    <div class="step-header">
+                        <div class="step-header-left">
+                            <span class="step-number">3</span>
+                            <span class="step-title">Set Output Location</span>
+                        </div>
+                        <button class="expand-btn">Expand</button>
+                    </div>
+                    <div class="details-content" id="step-3-content">
+                        <p>Designate a specific folder on your drive where the files will be saved. Name your output file clearly.</p>
+                    </div>
+                </div>
+
+                <div class="step-item" onclick="toggleDetails('step-4-content', this.querySelector('.expand-btn'))">
+                    <div class="step-header">
+                        <div class="step-header-left">
+                            <span class="step-number">4</span>
+                            <span class="step-title">Render</span>
+                        </div>
+                        <button class="expand-btn">Expand</button>
+                    </div>
+                    <div class="details-content" id="step-4-content">
+                        <p>Click <strong>Render Image</strong> (F12 in Blender) or <strong>Render Animation</strong>. The computer will now process the scene.</p>
+                    </div>
+                </div>
+
+                <div class="step-item" onclick="toggleDetails('step-5-content', this.querySelector('.expand-btn'))">
+                    <div class="step-header">
+                        <div class="step-header-left">
+                            <span class="step-number">5</span>
+                            <span class="step-title">Save Output</span>
+                        </div>
+                        <button class="expand-btn">Expand</button>
+                    </div>
+                    <div class="details-content" id="step-5-content">
+                        <p>Once rendering is complete, verify the image in the viewing window. Go to Image and select "Save As" to store your file.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Link to the separated JS file -->
+    <script src="rendering.js"></script>
+
+</body>
+</html>

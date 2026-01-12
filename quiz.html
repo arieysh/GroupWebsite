@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animatea - Quiz</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="quiz.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+        <div class="logo">Animatea</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown-menu-item">
+                <a href="#">Tutorial</a>
+				<div class="dropdown-content">
+                    <a href="introduction.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Introduction 3D Concepts</h5>
+                        </div>
+                    </a>
+                    <a href="modeling.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>3D Modeling</h5>
+                        </div>
+                    </a>
+                    <a href="texture-lighting.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Texturing & Lighting</h5>
+                        </div>
+                    </a>
+                    <a href="3D_animation_tutorial.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Animation</h5>
+                        </div>
+                    </a>
+                    <a href="rendering_tutorial.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Rendering</h5>
+                        </div>
+                    </a>
+                </div>
+            </li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="signin">Sign In</button>
+            <button class="get-started">Get Started</button>
+        </div>
+    </nav>
+
+
+<!-- ================= VIDEO SECTION ================= -->
+<div class="video-section">
+
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="video/background1.mp4" type="video/mp4">
+    </video>
+
+<!-- START SCREEN POPUP -->
+<div id="start-screen" class="start-screen">
+    <div class="start-popup">
+        <h2 class="popup-title">Test Your Knowledge Now!</h2>
+        <p class="popup-desc">This quiz contains 25 questions covering various topics.</p>
+        <button id="start-btn" class="start-btn">Start Quiz</button>
+    </div>
+</div>
+
+	<!-- QUIZ CONTENT -->
+    <main class="quiz-wrapper">
+        <div class="quiz-container">
+
+            <div class="quiz-header">
+                <span class="topic-label">TOPIC: 12 PRINCIPLES</span>
+                <h2 id="question-number">Question 1 of 25</h2>
+            </div>
+
+            <div class="question-text" id="question-text">
+                Loading question...
+            </div>
+
+            <div class="options-container" id="options-container"></div>
+
+            <div class="quiz-footer">
+                <p id="progress-text">Progress: 0%</p>
+                <div class="button-group">
+                    <button id="back-btn" class="btn-back">Back</button>
+                    <button id="next-btn" class="btn-next">Next</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+<!-- ================= END VIDEO SECTION ================= -->
+
+
+
+<!-- CUSTOM QUIZ POPUP -->
+<div id="error-modal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>Quiz Alert</h3>
+        <p>Please select an answer first.</p>
+        <button id="close-modal" class="modal-btn">OK</button>
+    </div>
+</div>
+<!-- SCRIPT -->
+<script src="quiz-script.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texturing & Lighting - Animatea</title>
+    <link rel="stylesheet" href="texture-lighting.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+</head>
+<body>
+	
+	 <!-- Navigation -->
+    <nav>
+        <div class="logo">Animatea</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown-menu-item">
+                <a href="#">Tutorial</a>
+				<div class="dropdown-content">
+                    <a href="introduction.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Introduction 3D Concepts</h5>
+                        </div>
+                    </a>
+                    <a href="modeling.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>3D Modeling</h5>
+                        </div>
+                    </a>
+                    <a href="texture-lighting.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Texturing & Lighting</h5>
+                        </div>
+                    </a>
+                    <a href="3D_animation_tutorial.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Animation</h5>
+                        </div>
+                    </a>
+                    <a href="rendering_tutorial.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Rendering</h5>
+                        </div>
+                    </a>
+                </div>
+            </li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="signin">Sign In</button>
+            <button class="get-started">Get Started</button>
+        </div>
+    </nav>
+
+    <div id="scroll-progress"></div>
+
+    <!-- Lightbox for Full Screen Images -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightboxImg">
+    </div>
+
+   
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <video autoplay muted loop playsinline class="hero-video-bg">
+            <source src="video/bg_textture-lighting.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-overlay"></div>
+        <div class="hero-content-inner">
+            <div class="hero-text-content reveal">
+                <span class="yellow" style="font-weight: 600; margin-bottom: 10px; display: block;">NEW MODULE AVAILABLE</span>
+                <h1>Texturing & Lighting</h1>
+                <p class="hero-description">Master the art of surface properties and atmospheric lighting to breathe life into your static 3D models.</p>
+                <button class="btn-primary" onclick="document.getElementById('introduction').scrollIntoView({ behavior: 'smooth' });">Start This Lesson</button>
+            </div>
+            
+            <div class="comparison-slider-wrapper reveal">
+                <div class="comparison-slider" id="sliderContainer">
+                    <img src="images/after_texturing.jpg" alt="Textured Mesh">
+                    <div class="image-overlay" id="overlay">
+                        <img src="images/before_texturing.jpg" alt="Clay Mesh">
+                    </div>
+                    <div class="label-before">Clay Mesh</div>
+                    <div class="label-after">Textured</div>
+                    <div class="swipe-handle" id="swipeHandle">
+                        <span>↔</span>
+                    </div>
+                </div>
+                <input type="range" min="0" max="100" value="50" class="swipe-input" id="swipeInput">
+            </div>
+        </div>
+    </header>
+
+    <!-- Introduction Section -->
+    <section id="introduction">
+        <div class="section-header reveal">
+            <div>
+                <span class="section-tag">Concepts</span>
+                <h2>Introduction to Texture</h2>
+            </div>
+        </div>
+        <div class="intro-grid">
+            <div class="intro-card reveal">
+                <button class="intro-title-btn" onclick="toggleDetails(this)">
+                    <span>WHAT IS TEXTURE?</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+                <div class="intro-details">
+                    <div class="content-wrapper">
+                        <p>Texture involves projecting or wrapping 2D images onto 3D objects to efficiently simulate surface details and attributes, such as reflectivity and roughness, without increasing the geometric polygon count, whereas lighting is the process that reveals the 3D world and establishes the scene's mood.</p>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/IoIwVWmdqL4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="intro-card reveal" style="transition-delay: 0.1s;">
+                <button class="intro-title-btn" onclick="toggleDetails(this)">
+                    <span>WHAT ARE TEXTURE USED FOR?</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+                <div class="intro-details">
+                    <div class="content-wrapper">
+                        <p>Textures are used in 3D rendering as efficient shortcuts to simulate complex surface details and modulate attributes such as reflectivity, transparency, and roughness, allowing for the creation of rich visual effects without the computational cost of adding extra polygons.</p>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/s8N00rjil_4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="intro-card reveal" style="transition-delay: 0.2s;">
+                <button class="intro-title-btn" onclick="toggleDetails(this)">
+                    <span>WHAT IS THE PURPOSE OF LIGHTING?</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+                <div class="intro-details">
+                    <div class="content-wrapper">
+                        <p>Lighting serves the fundamental purpose of revealing the 3D world by making objects visible and defining their depth and shape through the strategic placement of highlights and shadows. Beyond basic visibility, it establishes the emotional tone or mood of a scene, allowing the artist to create atmospheres that range from bright and fresh to tinted and moody.</p>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/ElMM3u2MO5k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Texture Map Section -->
+    <section id="texture-maps">
+        <div class="section-header reveal">
+            <div>
+                <span class="section-tag">Fundamentals</span>
+                <h2>Texture Map Explained</h2>
+            </div>
+            <p style="max-width: 400px; color: #888; text-align: right;">Essential surfacing components. Click images to view full screen.</p>
+        </div>
+
+        <div class="course-slider-container reveal">
+            <div class="course-slider-track" id="textureSlider">
+                <!-- Color/Pattern Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/color map.jpg" alt="Color Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Color/Pattern Maps</h3>
+                        <p>Flat simulations that act like "wallpaper," providing surface details (bricks, wood grain) that look textured but remain smooth to the touch.</p>
+                    </div>
+                </div>
+                <!-- Transparency Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/transparency map.jpeg" alt="Transparency Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Transparency Maps</h3>
+                        <p>Grayscale images determining opaque or transparent parts. Using Alpha channels, these can "cut holes" for fences or leaves without extra geometry.</p>
+                    </div>
+                </div>
+                <!-- Bump Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/bump-map.webp" alt="Bump Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Bump Maps</h3>
+                        <p>Developed by James Blinn in 1978, these simulate wrinkles by disturbing the surface normal, creating a relief illusion through lighting.</p>
+                    </div>
+                </div>
+                <!-- Displacement Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/displacement map.webp" alt="Displacement Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Displacement Maps</h3>
+                        <p>Unlike bump maps, these actually modify the geometry. Used for 3D terrain where elevations are coded using grayscale shades.</p>
+                    </div>
+                </div>
+                <!-- Spherical Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/spherical map.png" alt="Spherical Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Spherical Maps</h3>
+                        <p>A flattened environment image mapped inside a virtual sphere surrounding the object to create realistic reflections.</p>
+                    </div>
+                </div>
+                <!-- Cubical Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/cubical map.jpg" alt="Cubical Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Cubical (Box) Maps</h3>
+                        <p>A six-panel environment view mapped onto a virtual cube surrounding the object for efficient reflections.</p>
+                    </div>
+                </div>
+		
+                <!-- Color/Pattern Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/color map.jpg" alt="Color Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Color/Pattern Maps</h3>
+                        <p>Flat simulations that act like "wallpaper," providing surface details (bricks, wood grain) that look textured but remain smooth to the touch.</p>
+                    </div>
+                </div>
+                <!-- Transparency Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/transparency map.jpeg" alt="Transparency Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Transparency Maps</h3>
+                        <p>Grayscale images determining opaque or transparent parts. Using Alpha channels, these can "cut holes" for fences or leaves without extra geometry.</p>
+                    </div>
+                </div>
+                <!-- Bump Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/bump-map.webp" alt="Bump Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Bump Maps</h3>
+                        <p>Developed by James Blinn in 1978, these simulate wrinkles by disturbing the surface normal, creating a relief illusion through lighting.</p>
+                    </div>
+                </div>
+                <!-- Displacement Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/displacement map.webp" alt="Displacement Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Displacement Maps</h3>
+                        <p>Unlike bump maps, these actually modify the geometry. Used for 3D terrain where elevations are coded using grayscale shades.</p>
+                    </div>
+                </div>
+                <!-- Spherical Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/spherical map.png" alt="Spherical Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Spherical Maps</h3>
+                        <p>A flattened environment image mapped inside a virtual sphere surrounding the object to create realistic reflections.</p>
+                    </div>
+                </div>
+                <!-- Cubical Maps -->
+                <div class="course-card">
+                    <div class="card-img-wrapper" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="images/cubical map.jpg" alt="Cubical Map">
+                    </div>
+                    <div class="card-content">
+                        <h3>Cubical (Box) Maps</h3>
+                        <p>A six-panel environment view mapped onto a virtual cube surrounding the object for efficient reflections.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-bar-wrapper">
+                <div id="texture-progress-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lighting Section -->
+    <section id="lighting-technique" style="background: rgba(255,255,255,0.01);">
+        <div class="section-header reveal">
+            <div>
+                <span class="section-tag">Cinematography</span>
+                <h2>3-Point Lighting Technique</h2>
+            </div>
+            <p style="max-width: 400px; color: #888; text-align: right;">Master the industry standard setup used for characters and product shots.</p>
+        </div>
+
+        <div class="lighting-main-container">
+            <div class="lighting-video-side reveal">
+                <div class="video-container" style="border: 2px solid rgba(107, 165, 255, 0.2);">
+                    <iframe src="https://www.youtube.com/embed/aafyp5g1CjI" id="mainVideo" title="Lighting for Beginners" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                
+                <!-- Video Chapters Guide -->
+                <div class="chapters-container">
+                    <div class="chapters-header">
+                        <span>Video Chapters</span>
+                        <span style="font-size: 10px; color: #888;">Scroll for more</span>
+                    </div>
+                    <div class="chapters-list">
+                        <div class="chapter-item" onclick="jumpTo(0)"><span>Intro</span><span class="chapter-time">0:00</span></div>
+                        <div class="chapter-item" onclick="jumpTo(102)"><span>Cycles and Eevee</span><span class="chapter-time">1:42</span></div>
+                        <div class="chapter-item" onclick="jumpTo(137)"><span>Object Lights</span><span class="chapter-time">2:17</span></div>
+                        <div class="chapter-item" onclick="jumpTo(244)"><span>Point Light</span><span class="chapter-time">4:04</span></div>
+                        <div class="chapter-item" onclick="jumpTo(392)"><span>Sun Light</span><span class="chapter-time">6:32</span></div>
+                        <div class="chapter-item" onclick="jumpTo(501)"><span>Spot Light</span><span class="chapter-time">8:21</span></div>
+                        <div class="chapter-item" onclick="jumpTo(637)"><span>Spot Light Emit Images</span><span class="chapter-time">10:37</span></div>
+                        <div class="chapter-item" onclick="jumpTo(826)"><span>Area Light</span><span class="chapter-time">13:46</span></div>
+                        <div class="chapter-item" onclick="jumpTo(993)"><span>Animate Values</span><span class="chapter-time">16:33</span></div>
+                        <div class="chapter-item" onclick="jumpTo(1051)"><span>Track Lights to Object</span><span class="chapter-time">17:31</span></div>
+                        <div class="chapter-item" onclick="jumpTo(1139)"><span>Material Lights</span><span class="chapter-time">18:59</span></div>
+                        <div class="chapter-item" onclick="jumpTo(1233)"><span>Material Lights Don’t work in Eevee</span><span class="chapter-time">20:33</span></div>
+                        <div class="chapter-item" onclick="jumpTo(1319)"><span>Bake Eevee Lighting</span><span class="chapter-time">21:59</span></div>
+                        <div class="chapter-item" onclick="jumpTo(1494)"><span>World Lighting</span><span class="chapter-time">24:54</span></div>
+                        <div class="chapter-item" onclick="jumpTo(1532)"><span>Use Textures In the World</span><span class="chapter-time">25:32</span></div>
+                        <div class="chapter-item" onclick="jumpTo(1559)"><span>World Nodes</span><span class="chapter-time">25:59</span></div>
+                        <div class="chapter-item" onclick="jumpTo(1603)"><span>Blender Sky Texture</span><span class="chapter-time">26:43</span></div>
+                        <div class="chapter-item" onclick="jumpTo(1677)"><span>HDRI Lighting</span><span class="chapter-time">27:57</span></div>
+                        <div class="chapter-item" onclick="jumpTo(1926)"><span>Create your own HDRI’s</span><span class="chapter-time">32:06</span></div>
+                        <div class="chapter-item" onclick="jumpTo(2016)"><span>Physical Starlight and Atmosphere</span><span class="chapter-time">33:36</span></div>
+                        <div class="chapter-item" onclick="jumpTo(2144)"><span>Three Point Lighting Setup</span><span class="chapter-time">35:44</span></div>
+                        <div class="chapter-item" onclick="jumpTo(2637)"><span>Closing</span><span class="chapter-time">43:57</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lighting-info-side">
+                <div class="lighting-tutorial-card reveal" style="transition-delay: 0.1s;">
+                    <h3><span class="light-number">1</span> Key Light</h3>
+                    <p>The primary source of illumination. Positioned to one side of the subject at a 45° angle, it creates the main form and sets the scene's brightness.</p>
+                    <div class="timestamp-badge" onclick="jumpTo(2155)">
+                        <span>▶</span> Watch at 35:55
+                    </div>
+                </div>
+                <div class="lighting-tutorial-card reveal" style="transition-delay: 0.2s; border-left-color: #FFEB3B;">
+                    <h3><span class="light-number" style="background: #FFEB3B;">2</span> Fill Light</h3>
+                    <p>Placed on the opposite side of the Key light. Its goal is to soften the harsh shadows created by the Key light without eliminating them entirely.</p>
+                    <div class="timestamp-badge" onclick="jumpTo(2235)">
+                        <span>▶</span> Watch at 37:15
+                    </div>
+                </div>
+                <div class="lighting-tutorial-card reveal" style="transition-delay: 0.3s; border-left-color: #7A3F9A;">
+                    <h3><span class="light-number" style="background: #7A3F9A; color: #fff;">3</span> Rim / Back Light</h3>
+                    <p>Located behind the subject. It creates a thin outline of light (a "rim") that separates the character from the background, adding depth and silhouette clarity.</p>
+                    <div class="timestamp-badge" onclick="jumpTo(2330)">
+                        <span>▶</span> Watch at 38:50
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    // --- 1. ACCORDION LOGIC (Fundamentals Section) ---
+    function toggleDetails(btn) { 
+        btn.parentElement.classList.toggle('expanded'); 
+    }
+
+    // --- 2. LIGHTBOX LOGIC (Image Zoom) ---
+    function openLightbox(src) {
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightboxImg');
+        lbImg.src = src;
+        lb.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // --- 3. YOUTUBE JUMP LOGIC ---
+    function jumpTo(seconds) {
+        const iframe = document.getElementById('mainVideo');
+        // Ensure the URL has enablejsapi=1 if you plan to do advanced control later
+        iframe.src = `https://www.youtube.com/embed/aafyp5g1CjI?start=${seconds}&autoplay=1`;
+        document.getElementById('lighting-technique').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- 4. HERO COMPARISON SLIDER (Swipe) ---
+    const swipeInput = document.getElementById('swipeInput');
+    const overlay = document.getElementById('overlay');
+    const handle = document.getElementById('swipeHandle');
+    
+    if (swipeInput && overlay && handle) {
+        swipeInput.addEventListener('input', () => {
+            const val = swipeInput.value;
+            overlay.style.width = val + "%";
+            handle.style.left = val + "%";
+        });
+    }
+
+    // --- 5. AUTO-PROGRESS BAR LOGIC (For Texture Slider) ---
+    // This syncs the progress bar with your CSS animation
+    const textureProgress = document.getElementById('texture-progress-fill');
+    if (textureProgress) {
+        let progress = 0;
+        // This creates a loop for the progress bar
+        function animateProgressBar() {
+            progress += 0.05; // Adjust this speed to match your CSS animation timing
+            if (progress > 100) progress = 0;
+            textureProgress.style.width = progress + '%';
+            requestAnimationFrame(animateProgressBar);
+        }
+        animateProgressBar();
+    }
+
+    // --- 6. PAGE GLOBAL SCROLL PROGRESS ---
+    window.onscroll = function() {
+        let winScroll = document.documentElement.scrollTop;
+        let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        let scrolled = (winScroll / height) * 100;
+        const progress = document.getElementById("scroll-progress");
+        if (progress) progress.style.width = scrolled + "%";
+    };
+
+    // --- 7. REVEAL ANIMATIONS ON SCROLL ---
+    const revealCallback = (entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    };
+    const revealObserver = new IntersectionObserver(revealCallback, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Handle Lightbox Click-off
+    window.onclick = function(event) {
+        const lb = document.getElementById('lightbox');
+        if (event.target == lb) {
+            closeLightbox();
+        }
+    }
+</script>
+</body>
+</html>

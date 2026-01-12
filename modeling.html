@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>3D Modeling Basics - Animatea</title>
+	 <link rel="stylesheet" href="modeling.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+ <nav>
+        <div class="logo">Animatea</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown-menu-item">
+                <a href="#">Tutorial</a>
+				<div class="dropdown-content">
+                    <a href="introduction.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Introduction 3D Concepts</h5>
+                        </div>
+                    </a>
+                    <a href="modeling.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>3D Modeling</h5>
+                        </div>
+                    </a>
+                    <a href="texture-lighting.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Texturing & Lighting</h5>
+                        </div>
+                    </a>
+                    <a href="3D_animation_tutorial.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Animation</h5>
+                        </div>
+                    </a>
+                    <a href="rendering_tutorial.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Rendering</h5>
+                        </div>
+                    </a>
+                </div>
+            </li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="signin">Sign In</button>
+            <button class="get-started">Get Started</button>
+        </div>
+    </nav>
+
+<header class="hero-section">
+    <video autoplay muted loop playsinline id="video-background">
+        <source src="video/bg_modeling.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-inner">
+        <div class="hero-text">
+            <p class="lead">✨ MASTERCLASS</p>
+            <h1>Core Modeling Workflows</h1>
+            <p class="description">Explore the three pillars of modern 3D creation. From industrial precision to organic digital clay, learn the techniques that power the digital world.</p>
+            <div style="margin-top:20px;">
+                <a class="btn-primary" href="#polygonal">Get Started</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <video id="hero-model-video" autoplay muted loop playsinline preload="metadata" poster="images/model-poster.jpg">
+                <source src="video/modeling_vid.mp4" type="video/mp4">
+                <img src="images/modeling-hero.jpg" alt="3D Modeling visual fallback">
+            </video>
+        </div>
+    </div>
+</header>
+
+<section id="polygonal" class="bg-light reveal">
+    <div class="container">
+        <div class="method-layout">
+            <div class="method-text">
+                <span class="section-tag">01. Rigid Construction</span>
+                <h2>Polygonal Modeling</h2>
+                <p>The most fundamental method of creating 3D objects using straight lines and flat surfaces. It is the industry standard for real-time applications and video games.</p>
+
+                <ul class="feature-list">
+                    <li tabindex="0">
+                        <strong>Core Components</strong>
+                        Relies on vertices (points), edges (connecting lines), and facets (polygonal surfaces).
+                    </li>
+                    <li tabindex="0">
+                        <strong>Geometric Primitives</strong>
+                        Uses cubes, spheres, and cylinders as building blocks to construct complex shapes.
+                    </li>
+                    <li tabindex="0">
+                        <strong>Boolean Modeling</strong>
+                        Uses logical operators like Union, Intersection, and Difference for precise cutouts and combinations.
+                    </li>
+                    <li tabindex="0">
+                        <strong>Derivative Techniques</strong>
+                        Includes extrusion (pulling faces) and revolve (spinning profiles) to generate 3D volumes.
+                    </li>
+                </ul>
+            </div>
+             <div class="method-visual">
+                <div class="sketchfab-embed-wrapper" style="width:100%;height:100%;">
+                    <iframe title="frieren" frameborder="0" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/5695de9d7ca5477fad2844196d51d783/embed" style="width:100%; height:100%;"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="sculpting" class="bg-dark reveal">
+  <div class="container">
+    <div class="method-layout" style="flex-direction: row-reverse;">
+      <div class="method-text">
+        <span class="section-tag">02. Organic Free-Form</span>
+        <h2>Digital Sculpting</h2>
+        <p>Focuses on techniques designed for creating organic, irregular, or soft shapes. It simulates the tactile experience of working with physical clay.</p>
+
+         <div class="sculpt-grid">
+          <div class="flip-card" data-video="https://www.youtube.com/embed/HJSGoKbNBnQ">
+            <div class="flip-card-inner">
+              <div class="flip-card-front"><h3>Virtual Sculpting</h3></div>
+              <div class="flip-card-back">
+                <p>Artists push and pull meshes as if they were clay.</p>
+                <button class="play-btn">▶ Play</button>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-video="https://www.youtube.com/embed/1HXrhHAq0Zo?si=1-3WmeqIgmGL7bHo">
+            <div class="flip-card-inner">
+              <div class="flip-card-front"><h3>Blobby Surfaces</h3></div>
+              <div class="flip-card-back">
+                <p>Soft forms such as liquids or clouds.</p>
+                <button class="play-btn">▶ Play</button>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-video="https://www.youtube.com/embed/7hq92JvHq2g?si=TRqahyKP-FvtHemn">
+            <div class="flip-card-inner">
+              <div class="flip-card-front"><h3>Lattice Deformation</h3></div>
+              <div class="flip-card-back">
+                <p>Smooth deformation of high-resolution models.</p>
+                <button class="play-btn">▶ Play</button>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" data-video="https://www.youtube.com/embed/SbKQEwGSS2M?si=U3iNlJPJIz46IY63">
+            <div class="flip-card-inner">
+              <div class="flip-card-front"><h3>Natural Terrains</h3></div>
+              <div class="flip-card-back">
+                <p>Simulating eroded mountains and landscapes.</p>
+                <button class="play-btn">▶ Play</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method-visual">
+        <img src="images/digital sclupting.jpg" alt="Digital Sculpting Reference">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nurbs" class="bg-light reveal">
+    <div class="container">
+        <div class="method-layout">
+            <div class="method-text">
+                <span class="section-tag">03. Mathematical Precision</span>
+                <h2>NURBS Modeling</h2>
+                <p>NURBS (Non-Uniform Rational B-Splines) focus on mathematical representations of curves for industrial-grade precision and perfectly smooth surfaces.</p>
+
+                <ul class="feature-list">
+                    <li tabindex="0">
+                        <strong>Weighted Control</strong>
+                        Shapes are defined by control points and weights.
+                    </li>
+                    <li tabindex="0">
+                        <strong>Bezier Curves</strong>
+                        High-precision lines defined by tangent handles.
+                    </li>
+                    <li tabindex="0">
+                        <strong>Perfect Splines</strong>
+                        Resolution-independent curved lines.
+                    </li>
+                    <li tabindex="0">
+                        <strong>CAD Standards</strong>
+                        Essential for manufacturing and aerospace.
+                    </li>
+                </ul>
+                <div style="margin-top: 40px;">
+                    <button class="btn-primary" onclick="window.location.href='quiz.html'">Test Your Knowledge</button>
+                </div>
+            </div>
+            <div class="method-visual">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/m9U_XmnHQMU" title="NURBS Modeling Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<script>
+    // Reveal Observer
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    window.addEventListener('load', function() {
+        const video = document.getElementById('video-background');
+        if(video) video.play().catch(() => {});
+    });
+
+    // Parallax and Tilt
+    (function () {
+        const map = (v, a, b, c, d) => (v - a) * (d - c) / (b - a) + c;
+        const hero = document.querySelector('.hero-section');
+        const heroChild = document.querySelector('.hero-visual video, .hero-visual iframe, .hero-visual img');
+        
+        if (hero && heroChild) {
+            hero.addEventListener('pointermove', (e) => {
+                const r = hero.getBoundingClientRect();
+                const tx = map((e.clientX - r.left) / r.width, 0, 1, -10, 10);
+                const ty = map((e.clientY - r.top) / r.height, 0, 1, -8, 8);
+                heroChild.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(1.02)`;
+            });
+            hero.addEventListener('pointerleave', () => heroChild.style.transform = '');
+        }
+
+        document.querySelectorAll('.method-visual').forEach(el => {
+            el.addEventListener('pointermove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const rx = (-(e.clientY - rect.top) / rect.height + 0.5) * 12;
+                const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+                el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
+            });
+            el.addEventListener('pointerleave', () => el.style.transform = '');
+        });
+    })();
+
+    // Modal and Flip Logic
+    (function () {
+        function openVideoModal(videoUrl) {
+            let modal = document.createElement('div');
+            modal.className = 'video-modal';
+            modal.innerHTML = `
+                <div class="modal-inner">
+                    <button class="modal-close">✕</button>
+                    <iframe src="${videoUrl}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                </div>`;
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+            modal.querySelector('.modal-close').onclick = () => {
+                modal.remove();
+                document.body.style.overflow = '';
+            };
+        }
+
+        document.querySelectorAll('.flip-card').forEach(card => {
+            card.onclick = (e) => {
+                if (e.target.closest('.play-btn')) {
+                    openVideoModal(card.getAttribute('data-video'));
+                } else {
+                    card.classList.toggle('flipped');
+                }
+            };
+        });
+    })();
+</script>
+
+</body>
+</html>

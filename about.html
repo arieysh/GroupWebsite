@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animatea - About Us</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main shared styles -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- About page styles -->
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+<!-- NAV -->
+ <nav>
+        <div class="logo">Animatea</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown-menu-item">
+                <a href="#">Tutorial</a>
+				<div class="dropdown-content">
+                    <a href="introduction.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Introduction 3D Concepts</h5>
+                        </div>
+                    </a>
+                    <a href="modeling.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>3D Modeling</h5>
+                        </div>
+                    </a>
+                    <a href="texture-lighting.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Texturing & Lighting</h5>
+                        </div>
+                    </a>
+                    <a href="3D_animation_tutorial.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Animation</h5>
+                        </div>
+                    </a>
+                    <a href="rendering_tutorial.html" class="dropdown-link">
+                        <div class="link-details">
+                            <h5>Rendering</h5>
+                        </div>
+                    </a>
+                </div>
+            </li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="signin">Sign In</button>
+            <button class="get-started">Get Started</button>
+        </div>
+    </nav>
+	<!-- ================= LAYOUT 1 ================= -->
+	<main class="main-content">
+        <h1>We're not just a school.<br>
+        We're a <span class="movement-text">movement.</span></h1>
+    </main>
+	
+	<!-- ================= LAYOUT 2 ================= -->
+	<section class="mission-container">
+        <div class="mission-content">
+            <h2>About Us</h2>
+            
+            <p>We are Group Animate from HC12, working on our group project for the course IM22503 Multimedia Web Programming (1–2025/2026). Our project, titled “Interactive Educational Website”, focuses on teaching 3D animation concepts through a visually engaging and interactive web platform.</p>
+
+            <p>This website allows users to explore 3D animation tutorials, learn from sample animation projects, and participate in interactive quizzes to test their understanding. By integrating multimedia elements such as videos, animations, and interactive components, we aim to provide an educational experience that is informative, engaging, and accessible across different devices.</p>
+
+            <p>All are welcome here, come on in!</p>
+
+            <div class="signature-block">
+                <span class="signature-name">Joey Korenman</span>
+                <span class="signature-title">Founder & CEO</span>
+            </div>
+        </div>
+
+        <div class="image-wrapper">
+            <img src="images/group.jpg" alt="animatea" class="profile-img">
+        </div>
+    </section>
+	
+	
+	<!-- ================= LAYOUT 3 ================= -->
+	<section class="video-section">
+    <h2>Our Mission, Animated</h2>
+    
+    <div class="video-container">
+        <video autoplay muted loop playsinline>
+            <source src="video/about.mp4" type="video/mp4">
+			Your browser does not support the video tag.
+        </video>
+    </div>
+</section>
+	
+	
+
+
+	<!-- ================= TEAM SECTION ================= -->
+<section class="team-section">
+
+    <!-- Dark overlay for readability -->
+    <div class="video-overlay"></div>
+
+    <h1 class="team-title">MEET OUR TEAM</h1>
+
+    <div class="team-grid">
+
+        <!-- MEMBER 1 -->
+        <div class="team-item fade-up">
+            <img src="images/member1.jpeg" alt="Iffah Aqilah">
+            <div class="team-text">
+                <p><strong>NAME:</strong> IFFAH AQILAH</p>
+                <p><strong>STUDENT ID:</strong> BI23110201</p>
+                <p><strong>POSITION:</strong> Project Manager </p>
+            </div>
+        </div>
+
+        <!-- MEMBER 2 -->
+        <div class="team-item fade-up delay-1">
+            <img src="images/member2.jpg" alt="Eaffy Donna Jurimon">
+            <div class="team-text">
+                <p><strong>NAME:</strong> EAFFY DONNA JURIMON</p>
+                <p><strong>STUDENT ID:</strong> BI23110116</p>
+                <p><strong>POSITION:</strong> Front-End Developer </p>
+            </div>
+        </div>
+
+        <!-- MEMBER 3 -->
+        <div class="team-item fade-up delay-2">
+            <img src="images/member3.png" alt="Nithiya Darshini">
+            <div class="team-text">
+                <p><strong>NAME:</strong> NITHIYA DARSHINI A/P SUKUNARAN</p>
+                <p><strong>STUDENT ID:</strong> BI23110091</p>
+                <p><strong>POSITION:</strong> Multimedia Specialist</p>
+            </div>
+        </div>
+
+        <!-- MEMBER 4 -->
+        <div class="team-item fade-up delay-3">
+            <img src="images/member4.jpg" alt="Sharifah Nur Arisya">
+            <div class="team-text">
+                <p><strong>NAME:</strong> SHARIFAH NUR ‘ARISYA BINTI SHAFIE</p>
+                <p><strong>STUDENT ID:</strong> BI23160412</p>
+                <p><strong>POSITION:</strong> Interactive Developer</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- ================= END ABOUT US ================= -->
+
+
+<!-- ================= ANIMATION SCRIPT ================= -->
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.about-text, .about-image').forEach(el => {
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>
